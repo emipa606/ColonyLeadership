@@ -39,7 +39,7 @@ public class GameComponent_ColonyLeadership : GameComponent
         checkGovs();
     }
 
-    public void checkGovs()
+    private void checkGovs()
     {
         if (chosenLeadership == null || chosenLeadership.name == "" && !Find.WindowStack.WindowsForcePause)
         {

@@ -7,6 +7,5 @@ internal class ColonyLeadershipConfiguration
 
     public void SetConfigurationValues()
     {
-        //FileStream fs = File.OpenRead(fileName);
     }
 }

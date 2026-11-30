@@ -11,12 +11,10 @@ public class PlaceWorker_BallotBox : PlaceWorker
         Thing thingToIgnore = null, Thing thing = null)
     {
         var allBuildingsColonist = map.listerThings.AllThings;
-        foreach (var building in allBuildingsColonist)
+        var ballotBox = allBuildingsColonist.FirstOrDefault(b => b.def.defName is "BallotBox" or "BallotBox_Blueprint");
+        if (ballotBox != null)
         {
-            if (building.def.defName is "BallotBox" or "BallotBox_Blueprint")
-            {
-                return new AcceptanceReport("OnlyOnePerColony".Translate(building.def.LabelCap));
-            }
+            return new AcceptanceReport("OnlyOnePerColony".Translate(ballotBox.def.LabelCap));
         }
 
         return true;

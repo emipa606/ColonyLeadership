@@ -10,15 +10,15 @@ namespace Nandonalt_ColonyLeadership;
 public class Building_TeachingSpot : Building
 {
     private readonly MessageTypeDef nullSound = new();
-    public bool destroyedFlag;
+    private bool destroyedFlag;
     public List<Pawn> ignored = [];
-    public int lastLessonTick = -999999;
-    public int lastTryTick = -999999;
+    private int lastLessonTick = -999999;
+    private int lastTryTick = -999999;
     public int lessonHour = 15;
     public List<int> seasonSchedule = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     public Pawn teacher;
     public List<Pawn> teachers = [null, null];
-    public Pawn tempTeacher;
+    private Pawn tempTeacher;
 
     public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
     {
@@ -66,12 +66,10 @@ public class Building_TeachingSpot : Building
         if (currentState != State.lesson)
         {
             if (seasonSchedule[GenLocalDate.DayOfSeason(Map)] != 0 &&
-                seasonSchedule[GenLocalDate.DayOfSeason(Map)] != 4)
+                seasonSchedule[GenLocalDate.DayOfSeason(Map)] != 4 &&
+                GenLocalDate.HourOfDay(Map) == lessonHour)
             {
-                if (GenLocalDate.HourOfDay(Map) == lessonHour)
-                {
-                    TryTimedLesson();
-                }
+                TryTimedLesson();
             }
         }
         else
@@ -114,7 +112,7 @@ public class Building_TeachingSpot : Building
     }
 
 
-    public void LessonTick()
+    private void LessonTick()
     {
         if (currentState != State.lesson)
         {
@@ -152,7 +150,7 @@ public class Building_TeachingSpot : Building
         }
     }
 
-    public bool isLeader(Pawn current)
+    private static bool isLeader(Pawn current)
     {
         var sciLeaderDeffName = ConfigManager.getScientistLeaderDeffName();
         var h1 = current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader1"));
@@ -162,7 +160,7 @@ public class Building_TeachingSpot : Building
         return h1 != null || h2 != null || h3 != null || h4 != null;
     }
 
-    public void LessonRareTick()
+    private void LessonRareTick()
     {
         if (currentState != State.lesson)
         {
@@ -174,13 +172,7 @@ public class Building_TeachingSpot : Building
             case LessonState.started:
             case LessonState.gathering:
             case LessonState.teaching:
-                if (!TeachingUtility.IsActorAvailable(teacher))
-                {
-                    TeachingUtility.AbortLesson(this, "TeacherUnavailable".Translate());
-                    return;
-                }
-
-                if (teacher.CurJob.def.defName != "TeachLesson")
+                if (!TeachingUtility.IsActorAvailable(teacher) || teacher.CurJob.def.defName != "TeachLesson")
                 {
                     TeachingUtility.AbortLesson(this, "TeacherUnavailable".Translate());
                     return;
@@ -196,8 +188,6 @@ public class Building_TeachingSpot : Building
                     return;
                 }
 
-                /*if (this.teacher.CurJob.def != CultDefOfs.ReflectOnWorship)
-                        return;*/
                 TeachingUtility.GetLessonGroup(this, Map);
 
                 return;
@@ -235,9 +225,6 @@ public class Building_TeachingSpot : Building
             case LessonState.started:
             case LessonState.gathering:
             case LessonState.finishing:
-
-//                        Messages.Message("A leader has started a lesson on the teaching spot.", TargetInfo.Invalid, nullSound);
-
                 Messages.Message("LeaderHasStartedLesson".Translate(), TargetInfo.Invalid,
                     MessageTypeDefOf.RejectInput);
 
@@ -245,7 +232,7 @@ public class Building_TeachingSpot : Building
         }
     }
 
-    public void StartLesson(bool forced = false, string skills = "")
+    private void StartLesson(bool forced = false, string skills = "")
     {
         teacher = tempTeacher;
 
@@ -263,30 +250,19 @@ public class Building_TeachingSpot : Building
             return;
         }
 
-
-        //FactionBase = (FactionBase)this.Map.info.parent;
-
-        //Messages.Message("LessonGathering".Translate(new object[] { factionBase.label, teacher.LabelShort }) + skills, TargetInfo.Invalid, nullSound);
-
         var factionBase = (Settlement)Map.info.parent;
 
         Messages.Message("LessonGathering".Translate(factionBase.Label, teacher.LabelShort) + skills,
             TargetInfo.Invalid, MessageTypeDefOf.NeutralEvent);
 
         ChangeState(State.lesson, LessonState.started);
-        //this.currentState = State.started;
         var job = new Job(DefDatabase<JobDef>.GetNamed("TeachLesson"), this);
         teacher.jobs.jobQueue.EnqueueLast(job);
         teacher.jobs.EndCurrentJob(JobCondition.InterruptForced);
         TeachingUtility.GetLessonGroup(this, Map, forced);
         lastLessonTick = Find.TickManager.TicksGame;
-        //  HediffLeader hediff = TeachingUtility.leaderH(teacher);
-        //  if (hediff != null) hediff.lastLessonTick = Find.TickManager.TicksGame;
         var comp = Utility.getCLComp();
-        if (comp != null)
-        {
-            comp.lastLessonTick = Find.TickManager.TicksGame;
-        }
+        comp?.lastLessonTick = Find.TickManager.TicksGame;
     }
 
 
@@ -320,8 +296,6 @@ public class Building_TeachingSpot : Building
         {
             case true when report != "":
             {
-                //                Messages.Message(report, TargetInfo.Invalid, nullSound);
-
                 if (Prefs.DevMode)
                 {
                     Messages.Message(report, TargetInfo.Invalid, MessageTypeDefOf.NeutralEvent);

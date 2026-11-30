@@ -2,7 +2,7 @@
 
 namespace Nandonalt_ColonyLeadership;
 
-internal class Utility
+internal static class Utility
 {
     public static bool isDictatorship
     {

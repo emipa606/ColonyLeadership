@@ -81,7 +81,7 @@ internal class JobGiver_Rebellion : ThinkNode_JobGiver
         return new Job(JobDefOf.GotoWander, intVec);
     }
 
-    public static Pawn getMostHatedLeaderBy(Pawn pawn)
+    private static Pawn getMostHatedLeaderBy(Pawn pawn)
     {
         var pawns = IncidentWorker_SetLeadership.getAllColonists();
         var tpawns2 = new List<Pawn>();

@@ -60,27 +60,24 @@ public class HediffLeaderAura : HediffWithComps
 
             var distance = (pawn.Position - leader.Position).LengthHorizontal;
 
-            if (distance <= 15f)
+            if (distance <= 15f && leader.GetRoom() == pawn.GetRoom())
             {
-                if (leader.GetRoom() == pawn.GetRoom())
+                var currentLeader = leader;
+
+                var hediff =
+                    (HediffLeader)currentLeader.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named(label));
+                if (hediff != null)
                 {
-                    var currentLeader = leader;
-
-                    var hediff =
-                        (HediffLeader)currentLeader.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named(label));
-                    if (hediff != null)
+                    leaderNearby = true;
+                    Severity = Mathf.Clamp(hediff.Need.CurLevel, 0.01f, 1f);
+                    if (currentLeader.CurJob != null && currentLeader.jobs.curDriver.asleep)
                     {
-                        leaderNearby = true;
-                        Severity = Mathf.Clamp(hediff.Need.CurLevel, 0.01f, 1f);
-                        if (currentLeader.CurJob != null && currentLeader.jobs.curDriver.asleep)
-                        {
-                            leaderNearby = false;
-                        }
+                        leaderNearby = false;
+                    }
 
-                        if (currentLeader.InAggroMentalState)
-                        {
-                            leaderNearby = false;
-                        }
+                    if (currentLeader.InAggroMentalState)
+                    {
+                        leaderNearby = false;
                     }
                 }
             }

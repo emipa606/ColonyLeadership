@@ -1,30 +1,24 @@
-﻿using System;
-using System.IO;
+﻿using Verse;
 
 namespace Nandonalt_ColonyLeadership.Util;
 
 internal static class Logger
 {
-    public static void log(string str, Log logType = Log.INFO)
+    public static void log(string str, LogType logTypeType = LogType.INFO)
     {
-        if (!Directory.Exists("C:/Logs/") || !ColonyLeadership.useLogging)
+        switch (logTypeType)
         {
-            return;
-        }
-
-        switch (logType)
-        {
-            case Log.INFO:
-                File.WriteAllText("C:/Logs/infoLog.txt", str + Environment.NewLine);
+            case LogType.INFO:
+                Log.Message(str);
                 break;
-            case Log.DEBUG:
-                File.WriteAllText("C:/Logs/debugLog.txt", str + Environment.NewLine);
+            case LogType.DEBUG:
+                Log.Message("[DEBUG] " + str);
                 break;
-            case Log.NONFATAL:
-                File.WriteAllText("C:/Logs/nonFatalLog.txt", str + Environment.NewLine);
+            case LogType.NONFATAL:
+                Log.Warning(str);
                 break;
-            case Log.FATAL:
-                File.WriteAllText("C:/Logs/fatalLog.txt", str + Environment.NewLine);
+            case LogType.FATAL:
+                Log.Error(str);
                 break;
         }
     }

@@ -9,7 +9,7 @@ public sealed class ConfigManager
     private static bool psychicSensitivityForScientist = true;
     private static string scientistLeaderDeffName = "leader4";
 
-    private static readonly Lazy<ConfigManager> // instance = new ConfigManager();
+    private static readonly Lazy<ConfigManager>
         lazy = new(() => new ConfigManager());
 
     private ConfigManager()

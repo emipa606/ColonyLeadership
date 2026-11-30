@@ -8,12 +8,12 @@ namespace Nandonalt_ColonyLeadership;
 
 public class Dialog_ChooseLeader : Window
 {
-    public Pawn chosenPawn;
-    protected string curName;
     public int MaxSize;
     public string MaxSizebuf;
     public int MinSize;
     public string MinSizebuf;
+    private Pawn chosenPawn;
+    protected string curName;
     public bool permanent;
 
     public Dialog_ChooseLeader()
@@ -31,11 +31,9 @@ public class Dialog_ChooseLeader : Window
     public override void DoWindowContents(Rect inRect)
     {
         Text.Font = GameFont.Small;
-        var pressedReturn = false;
 
         if (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Return)
         {
-            pressedReturn = true;
             Event.current.Use();
         }
 

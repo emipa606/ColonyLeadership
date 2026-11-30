@@ -12,13 +12,11 @@ public class PlaceWorker_TeachingSpot : PlaceWorker
     {
         var currentMap = Find.CurrentMap;
         var allBuildingsColonist = currentMap.listerThings.AllThings;
-
-        foreach (var t in allBuildingsColonist)
+        var teachingSpot =
+            allBuildingsColonist.FirstOrDefault(b => b.def.defName is "TeachingSpot" or "TeachingSpot_Blueprint");
+        if (teachingSpot != null)
         {
-            if (t.def.defName is "TeachingSpot" or "TeachingSpot_Blueprint")
-            {
-                return new AcceptanceReport("OnlyOnePerColony");
-            }
+            return new AcceptanceReport("OnlyOnePerColony".Translate(teachingSpot.def.LabelCap));
         }
 
         return true;

@@ -12,11 +12,11 @@ internal class Job_Learn : JobDriver
     private readonly TargetIndex Facing = TargetIndex.B;
     private readonly TargetIndex Spot = TargetIndex.C;
     private Pawn setTeacher;
-    public List<SkillDef> skillPool = [];
+    private List<SkillDef> skillPool = [];
 
-    protected Building_TeachingSpot Spott => (Building_TeachingSpot)job.GetTarget(TargetIndex.A).Thing;
+    private Building_TeachingSpot Spott => (Building_TeachingSpot)job.GetTarget(TargetIndex.A).Thing;
 
-    protected Pawn TeacherPawn
+    private Pawn TeacherPawn
     {
         get
         {
@@ -53,7 +53,7 @@ internal class Job_Learn : JobDriver
         Scribe_Collections.Look(ref skillPool, "skillPool");
     }
 
-    public bool setupSkills(Pawn teacher)
+    private bool setupSkills(Pawn teacher)
     {
         var leaderType = TeachingUtility.getLeaderType(teacher);
         var sciLeaderDeffName = ConfigManager.getScientistLeaderDeffName();
@@ -174,8 +174,6 @@ internal class Job_Learn : JobDriver
                     TeachingUtility.learningFactor * Spott.GetStatValue(StatDef.Named("LearningSpeedFactor")));
             }
 
-            //
-
             if (TeacherPawn.CurJob.def.defName != "TeachLesson" || !b)
             {
                 ticksLeftThisToil = -1;
@@ -193,8 +191,6 @@ internal class Job_Learn : JobDriver
                 pawn.needs.mood.thoughts.memories.TryGainMemory(
                     Rand.Range(0f, 1f) < 0.8f ? ThoughtDef.Named("LessonPositive") : ThoughtDef.Named("LessonNegative"),
                     Spott.teacher);
-                //CultUtility.AttendWorshipTickCheckEnd(PreacherPawn, this.pawn);
-                //Cthulhu.Utility.DebugReport("Called end tick check");
                 //what happens to learner
             }
 

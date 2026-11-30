@@ -11,7 +11,7 @@ public class ITab_LessonSchedule : ITab
 {
     private static readonly MessageTypeDef nullSound = new();
 
-    public static Vector2 CardSize = new(350f, 350f);
+    private static readonly Vector2 CardSize = new(350f, 350f);
     private static float hourWidth;
 
     public ITab_LessonSchedule()
@@ -29,10 +29,8 @@ public class ITab_LessonSchedule : ITab
         DrawCard(rect, Spot);
     }
 
-    public static void DrawCard(Rect rect, Building_TeachingSpot spot)
+    private static void DrawCard(Rect rect, Building_TeachingSpot spot)
     {
-        //GUI.BeginGroup(rect);
-        //Rect position = new Rect(0f, 0f, rect.width, 65f);
         _ = rect;
         hourWidth = 20.833334f;
         var num = 15f;
@@ -93,9 +91,6 @@ public class ITab_LessonSchedule : ITab
         {
             Find.WindowStack.Add(new Dialog_ChooseIgnored(spot));
         }
-
-
-        // GUI.EndGroup();
     }
 
 
@@ -123,7 +118,6 @@ public class ITab_LessonSchedule : ITab
         }
 
         Widgets.DrawBox(rect, 2);
-        //if (Input.GetMouseButton(0))
         if (!Widgets.ButtonInvisible(rect))
         {
             return;
@@ -131,13 +125,12 @@ public class ITab_LessonSchedule : ITab
 
         spot.seasonSchedule[day] = (spot.seasonSchedule[day] % 4) + 1;
         SoundDefOf.Designate_DragStandard_Changed.PlayOneShotOnCamera();
-        //p.timetable.SetAssignment(hour, this.selectedAssignment);
     }
 
 
     #region list
 
-    public static void listHours(Building_TeachingSpot spot)
+    private static void listHours(Building_TeachingSpot spot)
     {
         var list = new List<FloatMenuOption>();
         var availableHours = new List<int>([
@@ -154,7 +147,7 @@ public class ITab_LessonSchedule : ITab
         Find.WindowStack.Add(new FloatMenu(list));
     }
 
-    public static void listPawns(int index, Building_TeachingSpot spot)
+    private static void listPawns(int index, Building_TeachingSpot spot)
     {
         var sciLeaderDeffName = ConfigManager.getScientistLeaderDeffName();
         var list = new List<FloatMenuOption>();

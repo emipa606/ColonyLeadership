@@ -11,8 +11,6 @@ public class HediffLeader : HediffWithComps
     private static readonly int ticksPeriod = GenDate.TicksPerYear;
 
     private int counter;
-
-    //static int ticksPeriod = GenDate.TicksPerHour;
     public int ticksLeader = ticksPeriod;
 
     public override string TipStringExtra
@@ -97,7 +95,7 @@ public class HediffLeader : HediffWithComps
     }
 
 
-    public bool isThisExpired()
+    private bool isThisExpired()
     {
         return def.defName == "leaderExpired";
     }

@@ -18,7 +18,7 @@ internal class Job_Teach : JobDriver
 
     private string report = "";
     private int tickC;
-    public int tickCi;
+    private int tickCi;
 
     private Building_TeachingSpot Spot => (Building_TeachingSpot)job.GetTarget(TargetIndex.A).Thing;
 
@@ -66,9 +66,6 @@ internal class Job_Teach : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDestroyedOrNull(TargetIndex.A);
-
-        // yield return Toils_Reserve.Reserve(SpotIndex, 1, -1, null);
-
         yield return new Toil
         {
             initAction = delegate
@@ -87,9 +84,6 @@ internal class Job_Teach : JobDriver
         waitingTime.defaultDuration = TeachingUtility.remainingDuration - 360;
         waitingTime.initAction = delegate
         {
-            // Spot.lastLessonTick = Find.TickManager.TicksGame;
-            // HediffLeader hediff = TeachingUtility.leaderH(this.pawn);
-            //if (hediff != null) hediff.lastLessonTick = Find.TickManager.TicksGame;
             report = "WaitingDesc".Translate();
             MoteMaker.MakeInteractionBubble(pawn, null, ThingDefOf.Mote_Speech, ModTextures.waiting);
             Spot.ChangeState(Building_TeachingSpot.State.lesson, Building_TeachingSpot.LessonState.teaching);

@@ -5,7 +5,7 @@ using Verse;
 namespace Nandonalt_ColonyLeadership;
 
 [StaticConstructorOnStartup]
-public class ModTextures
+public static class ModTextures
 {
     static ModTextures()
     {

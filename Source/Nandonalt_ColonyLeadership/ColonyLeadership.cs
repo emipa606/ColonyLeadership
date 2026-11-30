@@ -2,19 +2,43 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using Nandonalt_ColonyLeadership.Detour;
-using RimWorld;
+using HarmonyLib;
+using UnityEngine;
 using Verse;
 
 namespace Nandonalt_ColonyLeadership;
 
 [StaticConstructorOnStartup]
-public class ColonyLeadership
+public static class ColonyLeadership
 {
     public static readonly string helpNotes = "GovTypeFaq".Translate();
 
+    private static readonly Texture2D DeadColonistTex = ContentFinder<Texture2D>.Get("UI/Misc/DeadColonist");
 
-    public static string lastReadVersion = "none";
+    public static readonly Texture2D Icon_MentalStateNonAggro =
+        ContentFinder<Texture2D>.Get("UI/Icons/ColonistBar/MentalStateNonAggro");
+
+    public static readonly Texture2D Icon_MentalStateAggro =
+        ContentFinder<Texture2D>.Get("UI/Icons/ColonistBar/MentalStateAggro");
+
+    public static readonly Texture2D Icon_MedicalRest =
+        ContentFinder<Texture2D>.Get("UI/Icons/ColonistBar/MedicalRest");
+
+    public static readonly Texture2D Icon_Sleeping = ContentFinder<Texture2D>.Get("UI/Icons/ColonistBar/Sleeping");
+
+    public static readonly Texture2D Icon_Fleeing = ContentFinder<Texture2D>.Get("UI/Icons/ColonistBar/Fleeing");
+
+    public static readonly Texture2D Icon_Attacking = ContentFinder<Texture2D>.Get("UI/Icons/ColonistBar/Attacking");
+
+    public static readonly Texture2D Icon_Idle = ContentFinder<Texture2D>.Get("UI/Icons/ColonistBar/Idle");
+
+    public static readonly Texture2D Icon_Burning = ContentFinder<Texture2D>.Get("UI/Icons/ColonistBar/Burning");
+
+    public static readonly Texture2D Icon_Star = ContentFinder<Texture2D>.Get("ColonyLeadership/star");
+
+    public static readonly Texture2D Icon_Inspired = ContentFinder<Texture2D>.Get("UI/Icons/ColonistBar/Inspired");
+
+    private static string lastReadVersion = "none";
     public static readonly string newVersion = "v1.5";
     public static readonly List<GovType> govtypes = [];
     public static GovType tempGov = null;
@@ -24,20 +48,10 @@ public class ColonyLeadership
 
     static ColonyLeadership()
     {
-        try
-        {
-            Detours.TryDetourFromTo(
-                typeof(ColonistBarColonistDrawer).GetMethod("DrawIcons",
-                    BindingFlags.NonPublic | BindingFlags.Instance), typeof(Icon).GetMethod("DrawIconsModded"));
-        }
-        catch (Exception)
-        {
-            //File.WriteAllText("logt.txt", e.Message.ToString());
-        }
+        new Harmony("com.nandonalt.colonyleadership").PatchAll(Assembly.GetExecutingAssembly());
 
         govtypes.Add(new GovType("Democracy", "DemocracyDesc", "Leader"));
         govtypes.Add(new GovType("Dictatorship", "DictatorshipDesc", "Dictator"));
-        //govtypes.Add(new GovType("Monarchy", "MonarchyDesc", "Ruler"));
         if (!File.Exists(Path.Combine(GenFilePaths.SaveDataFolderPath, "ColonyLeadershipGlobal.xml")))
         {
             return;
@@ -48,20 +62,13 @@ public class ColonyLeadership
             Scribe.loader.InitLoading(Path.Combine(GenFilePaths.SaveDataFolderPath, "ColonyLeadershipGlobal.xml"));
             Scribe_Values.Look(ref lastReadVersion, "lastReadVersion", "none");
             Scribe.loader.FinalizeLoading();
-
-
-            //PostLoadIniter.DoAllPostLoadInits();
         }
         catch (Exception ex)
         {
-            //File.WriteAllText("logt.txt", ex.Message.ToString());
             Log.Error($"Exception loading colony leadership userdata: {ex}");
             Scribe.ForceStop();
         }
     }
-
-    //Uncomment for trace source debugging
-    //private static TraceSource _source = new TraceSource("DebugLog");
 
 
     public static void Save()
@@ -74,8 +81,6 @@ public class ColonyLeadership
             void Action()
             {
                 Scribe_Values.Look(ref lastReadVersion, "lastReadVersion", "none");
-                //Scribe_Values.LookValue<int>(ref MaxSize, "MaxSize", 90, false);
-                //Scribe_Values.LookValue<bool>(ref permanentCamps, "permanentCamps", false, false);
             }
 
             SafeSaver.Save(path, label, Action);

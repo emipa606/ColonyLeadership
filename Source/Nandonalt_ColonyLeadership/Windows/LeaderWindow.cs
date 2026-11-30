@@ -9,7 +9,7 @@ namespace Nandonalt_ColonyLeadership;
 
 public class LeaderWindow : MainTabWindow
 {
-    protected readonly List<Pawn> pawns = [];
+    private readonly List<Pawn> pawns = [];
     private bool pawnListDirty;
 
 
@@ -25,7 +25,7 @@ public class LeaderWindow : MainTabWindow
         BuildPawnList();
     }
 
-    public static List<Pawn> getAllColonists()
+    private static List<Pawn> getAllColonists()
     {
         var pawns = new List<Pawn>();
         pawns.AddRange(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists);
@@ -38,7 +38,6 @@ public class LeaderWindow : MainTabWindow
         var h1 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader1"));
         var h2 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader2"));
         var h3 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader3"));
-        //HediffLeader h4 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named(sciLeaderDeffName));
         var h4 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(
             HediffDef.Named("leader4")); //Sci leader classic
         var h5 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(
@@ -93,10 +92,7 @@ public class LeaderWindow : MainTabWindow
 
             var h4 = current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named(sciLeaderDeffName));
 
-            if (h1 != null || h2 != null || h3 != null || h4 != null)
-            {
-            }
-            else
+            if (h1 == null && h2 == null && h3 == null && h4 == null)
             {
                 tpawns.Add(current);
             }
@@ -115,21 +111,21 @@ public class LeaderWindow : MainTabWindow
         pawnListDirty = true;
     }
 
-    private Dialog_MessageBox getHelpWindow()
+    private static Dialog_MessageBox getHelpWindow()
     {
         return new Dialog_MessageBox(ColonyLeadership.helpNotes, "Done");
     }
 
-    public override void DoWindowContents(Rect fillRect)
+    public override void DoWindowContents(Rect inRect)
     {
         if (Prefs.DevMode) //Used to accomodate RequestedTabSize (Not sure if this is needed yet).
         {
-            fillRect.width += 200f;
-            fillRect.height += 50f;
+            inRect.width += 200f;
+            inRect.height += 50f;
         }
 
         BuildPawnList();
-        var position = new Rect(0f, 0f, fillRect.width, fillRect.height);
+        var position = new Rect(0f, 0f, inRect.width, inRect.height);
         GUI.BeginGroup(position);
         Text.Font = GameFont.Small;
         GUI.color = Color.white;
@@ -137,7 +133,7 @@ public class LeaderWindow : MainTabWindow
         Text.Font = GameFont.Medium;
         Widgets.Label(new Rect(5f, 5f, 140f, 30f), "Leaders");
         Text.Font = GameFont.Small;
-        var questionMarkBtn = new Rect(fillRect.width - 50f, 5f, 40f, 40f);
+        var questionMarkBtn = new Rect(inRect.width - 50f, 5f, 40f, 40f);
         if (Widgets.ButtonText(questionMarkBtn, "?", true, false))
         {
             Find.WindowStack.Add(getHelpWindow());
@@ -176,12 +172,9 @@ public class LeaderWindow : MainTabWindow
             }
         }
 
-        if (pawns.NullOrEmpty())
+        if (pawns.NullOrEmpty() && Utility.isDemocracy)
         {
-            if (Utility.isDemocracy)
-            {
-                Widgets.Label(new Rect(5f, 50f, 200f, 200f), "BuildBallotBox".Translate());
-            }
+            Widgets.Label(new Rect(5f, 50f, 200f, 200f), "BuildBallotBox".Translate());
         }
 
         var rect = new Rect(0f, 0f, position.width - 16f, scrollViewHeight);
@@ -261,7 +254,7 @@ public class LeaderWindow : MainTabWindow
             : "Error?";
     }
 
-    private string leaderLabel(Pawn current)
+    private static string leaderLabel(Pawn current)
     {
         var h1 = current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader1"));
         if (h1 != null)
@@ -292,7 +285,7 @@ public class LeaderWindow : MainTabWindow
         return h1 != null ? h1.Label : "Error?";
     }
 
-    private float DrawLeaderRow(Pawn leader, float rowY, Rect fillRect)
+    private static float DrawLeaderRow(Pawn leader, float rowY, Rect fillRect)
     {
         var rect = new Rect(40f, rowY, 300f, 80f);
         var need = (Need_LeaderLevel)leader.needs.AllNeeds.Find(x =>
@@ -308,27 +301,27 @@ public class LeaderWindow : MainTabWindow
         if (Mouse.IsOver(rect2))
         {
             var stringBuilder2 = new StringBuilder();
-            stringBuilder2.AppendLine("AverageOpinionAbout".Translate() + need.opinion);
-
-
-            switch (need.opinion)
+            if (need != null)
             {
-                case < -60 when !Utility.isDictatorship:
-                    stringBuilder2.AppendLine("UnpopularLeader".Translate());
-                    break;
-                case < -20:
-                    stringBuilder2.AppendLine("UnlikedLeader".Translate());
-                    break;
+                stringBuilder2.AppendLine("AverageOpinionAbout".Translate() + need.opinion);
+
+
+                switch (need.opinion)
+                {
+                    case < -60 when !Utility.isDictatorship:
+                        stringBuilder2.AppendLine("UnpopularLeader".Translate());
+                        break;
+                    case < -20:
+                        stringBuilder2.AppendLine("UnlikedLeader".Translate());
+                        break;
+                }
             }
 
             TooltipHandler.TipRegion(rect2, stringBuilder2.ToString());
             GUI.DrawTexture(rect2, TexUI.HighlightTex);
-            if (Event.current.type == EventType.MouseDown)
+            if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
             {
-                if (Event.current.button == 0)
-                {
-                    CameraJumper.TryJumpAndSelect(leader);
-                }
+                CameraJumper.TryJumpAndSelect(leader);
             }
         }
 
@@ -338,12 +331,12 @@ public class LeaderWindow : MainTabWindow
         Widgets.ThingIcon(position, leader);
 
         var label = $"{leader.Name.ToStringFull}\n   {leaderLabel(leader)}\n";
-        if (need.opinion < -20)
+        if (need is { opinion: < -20 })
         {
             GUI.color = Color.yellow;
         }
 
-        if (need.opinion < -60)
+        if (need is { opinion: < -60 })
         {
             GUI.color = Color.red;
         }

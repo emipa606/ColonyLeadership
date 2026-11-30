@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -8,9 +9,9 @@ namespace Nandonalt_ColonyLeadership;
 
 public class JobArrestLeader : JobDriver
 {
-    protected Pawn Takee => (Pawn)job.GetTarget(TargetIndex.A).Thing;
+    private Pawn Takee => (Pawn)job.GetTarget(TargetIndex.A).Thing;
 
-    protected Building_Bed DropBed => (Building_Bed)job.GetTarget(TargetIndex.B).Thing;
+    private Building_Bed DropBed => (Building_Bed)job.GetTarget(TargetIndex.B).Thing;
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
@@ -48,7 +49,7 @@ public class JobArrestLeader : JobDriver
             {
                 Takee.ownership.UnclaimBed();
             }
-        }); //Pretty sure I just changed this code to say If(!CanBeArrestedByMyself){... See !this.Takee.CanBeArrestedBy((Pawn)base.pawn)). Previously used to be !this.CanBeArrested() but this method no longer exists. 
+        });
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch)
             .FailOnDespawnedNullOrForbidden(TargetIndex.A).FailOnDespawnedNullOrForbidden(TargetIndex.B)
             .FailOn(() => job.def == JobDefOf.Arrest && !Takee.CanBeArrestedBy(pawn))
@@ -104,12 +105,9 @@ public class JobArrestLeader : JobDriver
                     Find.LetterStack.ReceiveLetter("LeaderEndLetterArrested".Translate(),
                         "LeaderEndLetterDescArrested".Translate(Takee.Name.ToStringFull),
                         LetterDefOf.NegativeEvent, pawn);
-                    foreach (var p in IncidentWorker_SetLeadership.getAllColonists())
+                    foreach (var p in IncidentWorker_SetLeadership.getAllColonists().Where(p => p != Takee))
                     {
-                        if (p != Takee)
-                        {
-                            p.needs.mood.thoughts.memories.TryGainMemory(ThoughtDef.Named("LeaderArrestedColonist"));
-                        }
+                        p.needs.mood.thoughts.memories.TryGainMemory(ThoughtDef.Named("LeaderArrestedColonist"));
                     }
 
                     if (Takee.guest.Released)

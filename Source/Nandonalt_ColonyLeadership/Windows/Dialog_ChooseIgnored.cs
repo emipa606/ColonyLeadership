@@ -8,15 +8,15 @@ namespace Nandonalt_ColonyLeadership;
 
 public class Dialog_ChooseIgnored : Window
 {
-    public readonly List<Pawn> ignoreTemp;
+    private readonly List<Pawn> ignoreTemp;
     private readonly Building_TeachingSpot spot;
-    public readonly List<PawnIgnoreData> tempPawnList = [];
-    protected string curName;
-    public List<bool> ignoreTempValues;
+    private readonly List<PawnIgnoreData> tempPawnList = [];
     public int MaxSize;
     public string MaxSizebuf;
     public int MinSize;
     public string MinSizebuf;
+    protected string curName;
+    public List<bool> ignoreTempValues;
     public bool permanent;
 
 
@@ -151,7 +151,7 @@ public class Dialog_ChooseIgnored : Window
         Text.Font = GameFont.Medium;
 
         Text.Anchor = TextAnchor.UpperLeft;
-        var label = string.Concat();
+        var label = string.Concat(text);
 
         Widgets.Label(rect, label);
         GUI.color = Color.white;

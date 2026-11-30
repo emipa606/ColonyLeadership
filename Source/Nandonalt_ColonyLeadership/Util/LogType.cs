@@ -1,6 +1,6 @@
 ﻿namespace Nandonalt_ColonyLeadership.Util;
 
-internal enum Log
+internal enum LogType
 {
     INFO,
     DEBUG,

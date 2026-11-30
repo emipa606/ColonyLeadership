@@ -6,4 +6,53 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="Nandonalt_ColonyLeadership/Nandonalt_ColonyLeadership.csproj" />
+  <Folder Name="/XML/1.7/Defs/InteractionDefs/">
+    <File Path="../1.7/Defs/InteractionDefs/Interactions_Social.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/MentalStateDefs/">
+    <File Path="../1.7/Defs/MentalStateDefs/MentalStates_Special.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Rooms/">
+    <File Path="../1.7/Defs/Rooms/RoomRoles.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Incidents/">
+    <File Path="../1.7/Defs/Incidents/Incidents_Special.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/HediffDefs/">
+    <File Path="../1.7/Defs/HediffDefs/Hediffs_Leader.xml" />
+    <File Path="../1.7/Defs/HediffDefs/Hediffs_LeaderAuras.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/Coded.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThinkTreeDefs/">
+    <File Path="../1.7/Defs/ThinkTreeDefs/SubTrees_Misc.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Duties/">
+    <File Path="../1.7/Defs/Duties/Duties_Gatherings.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Misc/MainButtons/">
+    <File Path="../1.7/Defs/Misc/MainButtons/MainButton.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/DesignationDefs/">
+    <File Path="../1.7/Defs/DesignationDefs/DesignationCategories.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/JobDefs/">
+    <File Path="../1.7/Defs/JobDefs/Jobs_Work.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThoughtDefs/">
+    <File Path="../1.7/Defs/ThoughtDefs/Thoughts_Leadership.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/NeedDefs/">
+    <File Path="../1.7/Defs/NeedDefs/Needs.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs_Buildings/">
+    <File Path="../1.7/Defs/ThingDefs_Buildings/Buildings_Misc.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Stats/">
+    <File Path="../1.7/Defs/Stats/Stats_Building_Special.xml" />
+  </Folder>
 </Solution>

@@ -8,7 +8,7 @@ namespace Nandonalt_ColonyLeadership;
 
 public class Need_LeaderLevel : Need
 {
-    public bool chosenToStay;
+    private bool chosenToStay;
     private int lastGainTick = -999;
     private int lastLoseTick = -999;
 
@@ -56,10 +56,9 @@ public class Need_LeaderLevel : Need
     }
 
 
-    public float getSkillFactor(Pawn current)
+    private static float getSkillFactor(Pawn current)
     {
         var sciLeaderDeffName = ConfigManager.getScientistLeaderDeffName();
-        var h1 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader1"));
         var h2 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader2"));
         var h3 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader3"));
         var h4 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named(sciLeaderDeffName));
@@ -67,13 +66,11 @@ public class Need_LeaderLevel : Need
 
         if (h2 != null)
         {
-            h1 = h2;
             score = IncidentWorker_SetLeadership.getWarriorScore(current);
         }
 
         if (h3 != null)
         {
-            h1 = h3;
             score = IncidentWorker_SetLeadership.getCarpenterScore(current);
         }
 
@@ -82,7 +79,6 @@ public class Need_LeaderLevel : Need
             return (score / 20f * 0.3f) + 1f;
         }
 
-        h1 = h4;
         score = IncidentWorker_SetLeadership.getScientistScore(current);
 
         return (score / 20f * 0.3f) + 1f;
@@ -138,49 +134,35 @@ public class Need_LeaderLevel : Need
             var eventOccurs = false;
             if (!Utility.isDictatorship)
             {
-                if (!chosenToStay && opinion is < -40 and > -80)
+                if (!chosenToStay && opinion is < -40 and > -80 && Rand.MTBEventOccurs(1.25f, 60000f, 150f))
                 {
-                    if (Rand.MTBEventOccurs(1.25f, 60000f, 150f))
+                    eventOccurs = true;
+                    var str = new StringBuilder();
+
+                    str.AppendLine("UnpopularM".Translate(pawn.Name.ToStringFull));
+                    str.AppendLine("");
+                    str.AppendLine("ResignLetterText".Translate(pawn.Name.ToStringFull));
+                    str.AppendLine("");
+                    str.AppendLine("OnlyOnce".Translate());
+
+                    void RemoveLeader()
                     {
-                        eventOccurs = true;
-                        var str = new StringBuilder();
-                        var s = "she";
-                        if (pawn.gender == Gender.Male)
-                        {
-                            s = "he";
-                        }
-
-                        var b = "her";
-                        if (pawn.gender == Gender.Male)
-                        {
-                            b = "his";
-                        }
-
-                        str.AppendLine("UnpopularM".Translate(pawn.Name.ToStringFull));
-                        str.AppendLine("");
-                        str.AppendLine("ResignLetterText".Translate(pawn.Name.ToStringFull));
-                        str.AppendLine("");
-                        str.AppendLine("OnlyOnce".Translate());
-
-                        void RemoveLeader()
-                        {
-                            Find.LetterStack.ReceiveLetter("LeaderEndLetter".Translate(),
-                                "LeaderEndLetterDesc".Translate(pawn.Name.ToStringFull), LetterDefOf.NegativeEvent,
-                                pawn);
-                            pawn.needs.mood.thoughts.memories.TryGainMemory(ThoughtDef.Named("LeaderEnd"));
-                            IncidentWorker_Rebellion.removeLeadership(pawn);
-                        }
-
-                        void KeepLeader()
-                        {
-                            chosenToStay = true;
-                        }
-
-
-                        var window = new Dialog_MessageBox(str.ToString(), "Resign".Translate(), RemoveLeader,
-                            "DontTesign".Translate(), KeepLeader, "ResignationProposal".Translate());
-                        Find.WindowStack.Add(window);
+                        Find.LetterStack.ReceiveLetter("LeaderEndLetter".Translate(),
+                            "LeaderEndLetterDesc".Translate(pawn.Name.ToStringFull), LetterDefOf.NegativeEvent,
+                            pawn);
+                        pawn.needs.mood.thoughts.memories.TryGainMemory(ThoughtDef.Named("LeaderEnd"));
+                        IncidentWorker_Rebellion.removeLeadership(pawn);
                     }
+
+                    void KeepLeader()
+                    {
+                        chosenToStay = true;
+                    }
+
+
+                    var window = new Dialog_MessageBox(str.ToString(), "Resign".Translate(), RemoveLeader,
+                        "DontTesign".Translate(), KeepLeader, "ResignationProposal".Translate());
+                    Find.WindowStack.Add(window);
                 }
 
                 if (!eventOccurs && opinion < -60)
@@ -219,12 +201,6 @@ public class Need_LeaderLevel : Need
                                 pawn.Map);
                             if (IncidentDef.Named("RebellionL").Worker.TryExecute(parms))
                             {
-                                var s = "her";
-                                if (pawn.gender == Gender.Male)
-                                {
-                                    s = "his";
-                                }
-
                                 Find.LetterStack.ReceiveLetter("RebellionLetter".Translate(),
                                     "RebellionLetterDesc".Translate(pawn.Name.ToStringFull),
                                     LetterDefOf.NegativeEvent, pawn);
@@ -239,7 +215,7 @@ public class Need_LeaderLevel : Need
     }
 
 
-    public int getLeaderLevel()
+    private int getLeaderLevel()
     {
         if (curLevelInt <= 0.33f)
         {

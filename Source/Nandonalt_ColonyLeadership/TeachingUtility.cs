@@ -9,7 +9,7 @@ using Verse.AI;
 
 namespace Nandonalt_ColonyLeadership;
 
-internal class TeachingUtility
+internal static class TeachingUtility
 {
     public static readonly float learningFactor = 0.28f;
     public static int remainingDuration = 1100; // 15-second timer
@@ -22,7 +22,6 @@ internal class TeachingUtility
     {
         var sciLeaderDeffName = ConfigManager.getScientistLeaderDeffName();
 
-        var h1 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader1"));
         var h2 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader2"));
         var h3 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader3"));
         var h4 = (HediffLeader)current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named(sciLeaderDeffName));
@@ -48,7 +47,6 @@ internal class TeachingUtility
 
     public static Pawn DetermineTeacher(Map map)
     {
-        //Pawn result = null;
         var sciLeaderDeffName = ConfigManager.getScientistLeaderDeffName();
         var pawns = IncidentWorker_SetLeadership.getAllColonists();
         var tpawns = new List<Pawn>();
@@ -100,7 +98,7 @@ internal class TeachingUtility
     }
 
 
-    public static void AbortLesson(Building_TeachingSpot spot)
+    private static void AbortLesson(Building_TeachingSpot spot)
     {
         spot?.ChangeState(Building_TeachingSpot.State.notinuse);
     }
@@ -169,7 +167,7 @@ internal class TeachingUtility
     }
 
 
-    public static bool ShouldAttendLesson(Pawn p, Building_TeachingSpot spot)
+    private static bool ShouldAttendLesson(Pawn p, Building_TeachingSpot spot)
     {
         if (IsActorAvailable(spot.teacher))
         {
@@ -235,7 +233,7 @@ internal class TeachingUtility
         }
     }
 
-    public static bool IsTeacher(Pawn p)
+    private static bool IsTeacher(Pawn p)
     {
         var list = p.Map.listerThings.AllThings.FindAll(s => s.GetType() == typeof(Building_TeachingSpot));
         foreach (var thing in list)
@@ -250,7 +248,7 @@ internal class TeachingUtility
         return false;
     }
 
-    public static void GiveAttendLessonJob(Building_TeachingSpot spot, Pawn attendee)
+    private static void GiveAttendLessonJob(Building_TeachingSpot spot, Pawn attendee)
     {
         if (IsTeacher(attendee))
         {
@@ -272,12 +270,10 @@ internal class TeachingUtility
             return;
         }
 
-        if (!WatchBuildingUtility.TryFindBestWatchCell(spot, attendee, true, out var result, out var chair))
+        if (!WatchBuildingUtility.TryFindBestWatchCell(spot, attendee, true, out var result, out var chair) &&
+            !WatchBuildingUtility.TryFindBestWatchCell(spot, attendee, false, out result, out chair))
         {
-            if (!WatchBuildingUtility.TryFindBestWatchCell(spot, attendee, false, out result, out chair))
-            {
-                return;
-            }
+            return;
         }
 
         var dir = spot.Rotation.Opposite.AsInt;
@@ -295,7 +291,6 @@ internal class TeachingUtility
                 ignoreForbidden = true
             };
             attendee.jobs.jobQueue.EnqueueLast(J);
-            attendee.jobs.EndCurrentJob(JobCondition.Incompletable);
         }
         else
         {
@@ -310,8 +305,9 @@ internal class TeachingUtility
                 ignoreForbidden = true
             };
             attendee.jobs.jobQueue.EnqueueLast(J);
-            attendee.jobs.EndCurrentJob(JobCondition.Incompletable);
         }
+
+        attendee.jobs.EndCurrentJob(JobCondition.Incompletable);
     }
 
     public static void TeachingComplete(Pawn teacher, Building_TeachingSpot spot)
@@ -319,7 +315,6 @@ internal class TeachingUtility
         spot.ChangeState(Building_TeachingSpot.State.lesson, Building_TeachingSpot.LessonState.finishing);
 
         spot.ChangeState(Building_TeachingSpot.State.lesson, Building_TeachingSpot.LessonState.finished);
-        //altar.currentState = Building_SacrificialAltar.State.finished;
 
         _ = (Settlement)spot.Map.info.parent;
 

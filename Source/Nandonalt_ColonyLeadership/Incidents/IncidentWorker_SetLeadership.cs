@@ -43,7 +43,7 @@ public class IncidentWorker_SetLeadership : IncidentWorker
         return true;
     }
 
-    public List<Pawn> currentLeaders(out int count)
+    private static List<Pawn> currentLeaders(out int count)
     {
         var pawns = new List<Pawn>();
         var c = 0;
@@ -76,7 +76,7 @@ public class IncidentWorker_SetLeadership : IncidentWorker
         return pawns;
     }
 
-    public void ElectLeader(List<Pawn> toBeIgnored)
+    private void ElectLeader(List<Pawn> toBeIgnored)
     {
         var pawns = new List<Pawn>();
         var canBeVoted = new List<Pawn>();
@@ -305,8 +305,6 @@ public class IncidentWorker_SetLeadership : IncidentWorker
     {
         var organizer = GatheringsUtility.FindRandomGatheringOrganizer(Faction.OfPlayer, map, GatheringDefOf.Party);
 
-
-        //Pawn = PartyUtility.FindRandomPartyOrganizer(Faction.OfPlayer, map);
         if (organizer == null)
         {
             Messages.Message("ElectionFail_ColonistsNotFound".Translate(), MessageTypeDefOf.RejectInput);
@@ -314,7 +312,6 @@ public class IncidentWorker_SetLeadership : IncidentWorker
             return false;
         }
 
-        //RCellFinder.TryFindGatheringSpot(pawn, GatheringDef.Named(""), intVec)
         if (!RCellFinder.TryFindGatheringSpot(organizer, GatheringDefOf.Party, false, out var intVec))
         {
             Messages.Message("NoSafeSpotElection".Translate(), MessageTypeDefOf.RejectInput);
@@ -330,7 +327,7 @@ public class IncidentWorker_SetLeadership : IncidentWorker
     }
 
 
-    public Pawn getBestOf(List<Pawn> pawns, Func<Pawn, float> getScore)
+    private static Pawn getBestOf(List<Pawn> pawns, Func<Pawn, float> getScore)
     {
         Pawn selected = null;
         float lastScore = 0;
@@ -421,7 +418,7 @@ public class IncidentWorker_SetLeadership : IncidentWorker
         return getBotanistScore(pawn) + getWarriorScore(pawn) + getScientistScore(pawn) + getCarpenterScore(pawn);
     }
 
-    public static float getPassionFactor(SkillRecord skill)
+    private static float getPassionFactor(SkillRecord skill)
     {
         if (skill.passion == Passion.Major)
         {

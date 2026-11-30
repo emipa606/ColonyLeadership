@@ -7,9 +7,9 @@ namespace Nandonalt_ColonyLeadership;
 
 public class Dialog_ChooseRules : Window
 {
-    public readonly List<string> electFrequencyOptions = ["3", "2", "1"];
-    public GovType chosenLeadership;
-    public string electionFrequency;
+    private readonly List<string> electFrequencyOptions = ["3", "2", "1"];
+    private GovType chosenLeadership;
+    private string electionFrequency;
 
     private bool updateLabel;
 
@@ -114,15 +114,9 @@ public class Dialog_ChooseRules : Window
         {
             var freq = int.Parse(electionFrequency);
             var comp = Utility.getCLComp();
-            if (comp != null)
-            {
-                comp.chosenLeadership = chosenLeadership;
-            }
+            comp?.chosenLeadership = chosenLeadership;
 
-            if (comp != null)
-            {
-                comp.chosenGov = ColonyLeadership.govtypes.IndexOf(chosenLeadership);
-            }
+            comp?.chosenGov = ColonyLeadership.govtypes.IndexOf(chosenLeadership);
 
             Find.WindowStack.TryRemove(this);
             if (chosenLeadership.name == "Dictatorship".Translate() || chosenLeadership.name == "Monarchy".Translate())
@@ -146,7 +140,7 @@ public class Dialog_ChooseRules : Window
         listing_Standard.End();
     }
 
-    private List<int> getElectionDays(int freq)
+    private static List<int> getElectionDays(int freq)
     {
         var allowedDays = new List<int> { 0 };
 

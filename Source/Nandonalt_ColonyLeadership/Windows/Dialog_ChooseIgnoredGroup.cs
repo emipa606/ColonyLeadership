@@ -9,7 +9,7 @@ namespace Nandonalt_ColonyLeadership;
  */
 internal class Dialog_ChooseIgnoredGroup : Window
 {
-    public readonly List<PawnIgnoreData> group;
+    private readonly List<PawnIgnoreData> group;
     private readonly Building_TeachingSpot spot;
 
     public Dialog_ChooseIgnoredGroup(List<PawnIgnoreData> group, ref Building_TeachingSpot spot)

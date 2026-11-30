@@ -9,10 +9,9 @@ namespace Nandonalt_ColonyLeadership;
 
 public class Building_BallotBox : Building
 {
-    //public List<int> allowedDays = 
-    public bool allowElection = true;
+    private bool allowElection = true;
     private int electionFreq = 3;
-    public int lastElectionTick = -99999;
+    private int lastElectionTick = -99999;
 
     protected virtual List<Pawn> getLeaders()
     {
@@ -27,10 +26,7 @@ public class Building_BallotBox : Building
             var h3 = current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("leader3"));
             var h4 = current.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named(sciLeaderDeffName));
 
-            if (h1 != null || h2 != null || h3 != null || h4 != null)
-            {
-            }
-            else
+            if (h1 == null && h2 == null && h3 == null && h4 == null)
             {
                 tpawns.Add(current);
             }
@@ -128,7 +124,7 @@ public class Building_BallotBox : Building
         Scribe_Values.Look(ref lastElectionTick, "lastElectionTick", -99999);
     }
 
-    public void TryStartGathering(Map map)
+    private void TryStartGathering(Map map)
     {
         var pawn = GatheringsUtility.FindRandomGatheringOrganizer(Faction.OfPlayer, map, GatheringDefOf.Party);
 
@@ -191,7 +187,7 @@ public class Building_BallotBox : Building
     }
 
 
-    public bool AcceptableMapConditionsToStartElection(Map map)
+    private bool AcceptableMapConditionsToStartElection(Map map)
     {
         if (!GatheringsUtility.AcceptableGameConditionsToContinueGathering(map) ||
             !Position.Roofed(map) && !JoyUtility.EnjoyableOutsideNow(map))
@@ -205,13 +201,10 @@ public class Building_BallotBox : Building
         }
 
         var lords = map.lordManager.lords;
-        foreach (var lord in lords)
+        if (!lords.Any(lord => lord.LordJob is LordJob_Joinable_Party or LordJob_Joinable_MarriageCeremony
+                or LordJob_Joinable_SetLeadership))
         {
-            if (lord.LordJob is LordJob_Joinable_Party or LordJob_Joinable_MarriageCeremony
-                or LordJob_Joinable_SetLeadership)
-            {
-                return false;
-            }
+            return false;
         }
 
         if (map.dangerWatcher.DangerRating != StoryDanger.None)
@@ -221,14 +214,7 @@ public class Building_BallotBox : Building
 
         var num2 = Mathf.RoundToInt(map.mapPawns.FreeColonistsSpawnedCount * 0.65f);
         num2 = Mathf.Clamp(num2, 2, 10);
-        var num3 = 0;
-        foreach (var current2 in map.mapPawns.FreeColonistsSpawned)
-        {
-            if (GatheringsUtility.ShouldGuestKeepAttendingGathering(current2))
-            {
-                num3++;
-            }
-        }
+        var num3 = map.mapPawns.FreeColonistsSpawned.Count(GatheringsUtility.ShouldGuestKeepAttendingGathering);
 
         return num3 >= num2;
     }

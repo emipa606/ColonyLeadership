@@ -1,15 +1,15 @@
 # [Colony Leadership (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2859856468)
 
-![Image](https://i.imgur.com/buuPQel.png)
+![Image](https://img.litet.net/logos/Info.png)
 
 Update of Nandonalts mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=848250236
 Based on the updated version by McKay
 https://steamcommunity.com/sharedfiles/filedetails/?id=1565942758
 
-![Image](https://i.imgur.com/pufA0kM.png)
+![Image](https://img.litet.net/logos/Notice.png)
 	
-![Image](https://i.imgur.com/Z4GOv8H.png)
+![Image](https://img.litet.net/logos/OriginalDescription.png)
 
 Colony Leadership Mod! Elect specialized leaders with increased stats and capacity to teach others.
 
@@ -68,13 +68,13 @@ Mods featured on screenshots: FashionRIMSta, Vegetable Garden, Facial Stuff.
 -----------------------
 ** If you want to cheat leaders in, enable dev mode and use the add leader button. However going past the limit is a choice of yours and the effects can be different.
 *** If you want to uninstall the mod, purge the leaders using dev mode and clicking the purge leaders button. This will remove traces of leadership on your colonists.
-![Image](https://i.imgur.com/PwoNOj4.png)
+![Image](https://img.litet.net/logos/ReportingIssues.png)
 
 
 
 -  See if the the error persists if you just have this mod and its requirements active.
 -  If not, try adding your other mods until it happens again.
--  Post your error-log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404) or the standalone [Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404) and command Ctrl+F12
+-  Always post your log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404)
 -  For best support, please use the Discord-channel for error-reporting.
 -  Do not report errors by making a discussion-thread, I get no notification of that.
 -  If you have the solution for a problem, please post it to the GitHub repository.
@@ -82,4 +82,4 @@ Mods featured on screenshots: FashionRIMSta, Vegetable Garden, Facial Stuff.
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/ColonyLeadership?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2859856468) | tags:  specialization
+[![Image](https://img.shields.io/github/v/release/emipa606/ColonyLeadership?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2859856468) | specialization
